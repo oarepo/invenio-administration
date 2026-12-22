@@ -6,19 +6,7 @@
 
 """JS/CSS Webpack bundles for theme."""
 
-import os
-
-from flask import current_app
 from invenio_assets.webpack import WebpackThemeBundle
-from werkzeug.local import LocalProxy
-
-
-def build_static_path(subpath):
-    """Return a lazy loaded path under `COLLECT_STATIC_ROOT`."""
-    return LocalProxy(
-        lambda: os.path.join(current_app.config["COLLECT_STATIC_ROOT"], subpath)
-    )
-
 
 theme = WebpackThemeBundle(
     __name__,
@@ -35,8 +23,8 @@ theme = WebpackThemeBundle(
             },
             dependencies={
                 "@babel/runtime": "^7.9.0",
-                "@tinymce/tinymce-react": "^4.3.0",
-                "tinymce": "^6.7.2",
+                "@hugerte/hugerte-react": "^2.0.2",
+                "hugerte": "^1.0.15",
                 "i18next": "^20.3.0",
                 "i18next-browser-languagedetector": "^6.1.0",
                 "luxon": "^1.23.0",
@@ -57,22 +45,6 @@ theme = WebpackThemeBundle(
                 "@js/invenio_administration": "js/invenio_administration",
                 "@translations/invenio_administration": "translations/invenio_administration",
             },
-            copy=[
-                # Copy some assets into "static/dist", as TinyMCE requires that
-                # Note that the base path for all entries is the `config.json` directory
-                {
-                    "from": "../node_modules/tinymce/skins/content/default/content.css",
-                    "to": build_static_path("dist/js/skins/content/default"),
-                },
-                {
-                    "from": "../node_modules/tinymce/skins/ui/oxide/skin.min.css",
-                    "to": build_static_path("dist/js/skins/ui/oxide"),
-                },
-                {
-                    "from": "../node_modules/tinymce/skins/ui/oxide/content.min.css",
-                    "to": build_static_path("dist/js/skins/ui/oxide"),
-                },
-            ],
         ),
     },
 )
