@@ -6,19 +6,7 @@
 
 """JS/CSS Webpack bundles for theme."""
 
-import os
-
-from flask import current_app
 from invenio_assets.webpack import WebpackThemeBundle
-from werkzeug.local import LocalProxy
-
-
-def build_static_path(subpath):
-    """Return a lazy loaded path under `COLLECT_STATIC_ROOT`."""
-    return LocalProxy(
-        lambda: os.path.join(current_app.config["COLLECT_STATIC_ROOT"], subpath)
-    )
-
 
 theme = WebpackThemeBundle(
     __name__,
@@ -57,22 +45,6 @@ theme = WebpackThemeBundle(
                 "@js/invenio_administration": "js/invenio_administration",
                 "@translations/invenio_administration": "translations/invenio_administration",
             },
-            copy=[
-                # Copy some assets into "static/dist", as HugeRTE requires that
-                # Note that the base path for all entries is the `config.json` directory
-                {
-                    "from": "../node_modules/hugerte/skins/content/default/content.css",
-                    "to": build_static_path("dist/js/skins/content/default"),
-                },
-                {
-                    "from": "../node_modules/hugerte/skins/ui/oxide/skin.min.css",
-                    "to": build_static_path("dist/js/skins/ui/oxide"),
-                },
-                {
-                    "from": "../node_modules/hugerte/skins/ui/oxide/content.min.css",
-                    "to": build_static_path("dist/js/skins/ui/oxide"),
-                },
-            ],
         ),
     },
 )
